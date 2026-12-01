@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0907" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>1xBet Predictor Pro — Egypt Official AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <main class="app-container">
+    <!-- الشريط العلوي واختيار اللغة (العربية / الإنجليزية) -->
+    <div class="top-bar">
+      <div class="live-indicator">
+        <span class="pulse-dot"></span>
+        <span data-i18n="serverOnline">سيرفر 1xBet مصر شغال</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="ar">🇪🇬 العربية</button>
+        <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <!-- شاشة التسجيل / تسجيل الدخول -->
+    <section id="auth-screen" class="card auth-card">
+      <div class="brand-header">
+        <div class="logo-badge">
+          <span>🏺 1xBet EGYPT AI v5.0</span>
+        </div>
+        <h1 class="brand-title">1xBET <span>PRO</span></h1>
+        <p class="brand-subtitle" data-i18n="authSubtitle">
+          اربط حسابك في 1xBet علشان تفعّل توقعات الذكاء الاصطناعي مباشر
+        </p>
+        <div class="egypt-divider" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      </div>
+
+      <!-- novalidate disables default browser popups so all error messages display strictly in AR/EN -->
+      <form id="auth-form" class="auth-form" autocomplete="off" novalidate>
+        <div class="input-group">
+          <label for="user-id" data-i18n="loginLabel">🔑 رقم الحساب (1xBet ID) :</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="user-id"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              data-i18n-placeholder="loginPlaceholder"
+              placeholder="اكتب رقم الـ ID بتاعك على 1xBet"
+              maxlength="15"
+            />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="access-pass" data-i18n="passwordLabel">🔐 كلمة المرور (Password) :</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="access-pass"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              data-i18n-placeholder="passwordPlaceholder"
+              placeholder="اكتب كلمة المرور"
+            />
+            <button type="button" id="toggle-pass" class="toggle-pass" aria-label="Toggle password">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-error" class="error-msg hidden"></div>
+
+        <div id="sync-progress" class="sync-box hidden">
+          <div class="sync-status" id="sync-status-text"></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="auth-submit" class="btn-primary">
+          <span data-i18n="loginButton">تفعيل التوقعات</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span><span data-i18n="partnerLabel">الشريك:</span> <strong>1xBet Egypt</strong></span>
+        <span><span data-i18n="securityLabel">الأمان:</span> <strong>SHA-256 SSL</strong></span>
+      </div>
+    </section>
+
+    <!-- لوحة التحكم الرئيسية للألعاب -->
+    <section id="dashboard-screen" class="card dashboard-card hidden">
+      <header class="dash-header">
+        <div class="user-chip">
+          <span class="status-dot"></span>
+          <div>
+            <div class="chip-label">1xBet ID</div>
+            <div class="chip-value" id="display-user-id" dir="ltr">#0000000000</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-ghost" data-i18n="logoutBtn">تسجيل خروج</button>
+      </header>
+
+      <!-- قائمة اختيار الألعاب الخمسة -->
+      <nav class="games-nav" aria-label="Select game">
+        <!-- 1. AVIATOR -->
+        <button class="game-tab active" data-game="aviator">
+          <div class="game-thumb">
+            <img src="aviator.png" alt="Aviator" class="game-img" />
+          </div>
+          <span>Aviator</span>
+        </button>
+
+        <!-- 2. MINES -->
+        <button class="game-tab" data-game="mines">
+          <div class="game-thumb">
+            <img src="mines.png" alt="Mines" class="game-img" />
+          </div>
+          <span>Mines</span>
+        </button>
+
+        <!-- 3. PENALTY SHOOTOUT -->
+        <button class="game-tab" data-game="penalty">
+          <div class="game-thumb">
+            <img src="penalty.png" alt="Penalty Shootout" class="game-img" />
+          </div>
+          <span>Penalty</span>
+        </button>
+
+        <!-- 4. APPLE OF FORTUNE -->
+        <button class="game-tab" data-game="apple">
+          <div class="game-thumb">
+            <img src="apple.png" alt="Apple of Fortune" class="game-img" />
+          </div>
+          <span>Apple</span>
+        </button>
+
+        <!-- 5. CHICKEN ROAD -->
+        <button class="game-tab" data-game="chicken">
+          <div class="game-thumb">
+            <img src="chicken.png" alt="Chicken Road" class="game-img" />
+          </div>
+          <span>Chicken</span>
+        </button>
+      </nav>
+
+      <!-- =====================================================
+           1. AVIATOR
+           ===================================================== -->
+      <div id="game-aviator" class="game-panel active">
+        <div class="panel-header">
+          <div class="game-title-wrap">
+            <img src="aviator.png" alt="Aviator" class="header-game-icon" />
+            <h2 class="panel-title">Aviator</h2>
+          </div>
+          <span class="accuracy-pill" id="aviator-conf" data-i18n="aviatorConf">98.4% AI</span>
+        </div>
+
+        <div class="spribe-aviator-box" id="aviator-box">
+          <div class="sunburst"></div>
+          <svg class="aviator-graph" viewBox="0 0 360 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="curveArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(225, 29, 72, 0.55)" />
+                <stop offset="100%" stop-color="rgba(225, 29, 72, 0.0)" />
+              </linearGradient>
+            </defs>
+            <path id="aviator-area" d="M 10 185 Q 10 185 10 185 L 10 185 Z" fill="url(#curveArea)" />
+            <path id="aviator-curve" d="M 10 185 Q 10 185 10 185" fill="none" stroke="#ff1e42" stroke-width="4" stroke-linecap="round" />
+          </svg>
+
+          <div id="aviator-plane" class="spribe-plane">
+            <svg viewBox="0 0 68 44" width="54" height="36">
+              <path d="M64 18 L44 20 L22 6 L14 8 L26 22 L10 24 L4 16 L0 18 L6 30 L24 30 L46 28 L64 22 Z" fill="#ff1e42" stroke="#fff" stroke-width="1.5"/>
+              <ellipse cx="64" cy="20" rx="2.5" ry="9" fill="rgba(255,255,255,0.75)"/>
+            </svg>
+          </div>
+
+          <div class="aviator-center-hud">
+            <span class="hud-sub" id="aviator-status" data-i18n="readyStatus">في انتظار الجولة القادمة</span>
+            <div class="hud-mult" id="aviator-value">1.00x</div>
+          </div>
+        </div>
+
+        <!-- الاتصال بسيرفر اللعبة Aviator -->
+        <div class="server-connect-box" data-server-box="aviator">
+          <button type="button" class="btn-server-connect" data-connect-btn="aviator">
+            <span class="srv-icon">🔌</span>
+            <span class="srv-text" data-i18n="connectServerBtn">الاتصال بالسيرفر</span>
+          </button>
+          <div class="server-loader hidden" data-loader="aviator">
+            <div class="loader-row">
+              <span class="spinner-ring"></span>
+              <span class="loader-text" data-i18n="connectingServerText">جاري الاتصال بسيرفر اللعبة...</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-loader-fill="aviator"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-aviator" class="btn-primary btn-aviator-style" data-i18n="getSignalBtn" disabled>
+          احصل على التوقع
+        </button>
+      </div>
+
+      <!-- =====================================================
+           2. MINES
+           ===================================================== -->
+      <div id="game-mines" class="game-panel hidden">
+        <div class="panel-header">
+          <div class="game-title-wrap">
+            <img src="mines.png" alt="Mines" class="header-game-icon" />
+            <h2 class="panel-title">Mines</h2>
+          </div>
+          <div class="traps-selector">
+            <span class="ctrl-label" data-i18n="trapsLabel">الألغام:</span>
+            <button class="trap-btn" data-traps="1">1</button>
+            <button class="trap-btn active" data-traps="3">3</button>
+            <button class="trap-btn" data-traps="5">5</button>
+            <button class="trap-btn" data-traps="7">7</button>
+          </div>
+        </div>
+
+        <div class="mines-stage-wrap">
+          <div id="mines-grid" class="mines-grid"></div>
+        </div>
+
+        <!-- الاتصال بسيرفر اللعبة Mines -->
+        <div class="server-connect-box" data-server-box="mines">
+          <button type="button" class="btn-server-connect" data-connect-btn="mines">
+            <span class="srv-icon">🔌</span>
+            <span class="srv-text" data-i18n="connectServerBtn">الاتصال بالسيرفر</span>
+          </button>
+          <div class="server-loader hidden" data-loader="mines">
+            <div class="loader-row">
+              <span class="spinner-ring"></span>
+              <span class="loader-text" data-i18n="connectingServerText">جاري الاتصال بسيرفر اللعبة...</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-loader-fill="mines"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-mines" class="btn-primary" data-i18n="getSignalBtn" disabled>
+          احصل على التوقع
+        </button>
+      </div>
+
+      <!-- =====================================================
+           3. PENALTY SHOOTOUT
+           ===================================================== -->
+      <div id="game-penalty" class="game-panel hidden">
+        <div class="panel-header">
+          <div class="game-title-wrap">
+            <img src="penalty.png" alt="Penalty Shootout" class="header-game-icon" />
+            <h2 class="panel-title">Penalty Shootout</h2>
+          </div>
+          <span class="accuracy-pill" id="penalty-dir-label" data-i18n="penaltyWait">الهدف: --</span>
+        </div>
+
+        <div class="stadium-stage">
+          <div class="goal-frame">
+            <div class="goal-net-grid">
+              <div class="goal-target" data-zone="TL" data-x="18%" data-y="24%">
+                <div class="reticle"><span>1</span></div>
+              </div>
+              <div class="goal-target" data-zone="TC" data-x="50%" data-y="22%">
+                <div class="reticle"><span>2</span></div>
+              </div>
+              <div class="goal-target" data-zone="TR" data-x="82%" data-y="24%">
+                <div class="reticle"><span>3</span></div>
+              </div>
+              <div class="goal-target" data-zone="BL" data-x="18%" data-y="68%">
+                <div class="reticle"><span>4</span></div>
+              </div>
+              <div class="goal-keeper" id="goal-keeper">
+                <div class="keeper-gloves">🧤</div>
+              </div>
+              <div class="goal-target" data-zone="BR" data-x="82%" data-y="68%">
+                <div class="reticle"><span>5</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="penalty-spot"></div>
+          <div id="flying-ball" class="flying-ball">⚽</div>
+        </div>
+
+        <!-- الاتصال بسيرفر اللعبة Penalty -->
+        <div class="server-connect-box" data-server-box="penalty">
+          <button type="button" class="btn-server-connect" data-connect-btn="penalty">
+            <span class="srv-icon">🔌</span>
+            <span class="srv-text" data-i18n="connectServerBtn">الاتصال بالسيرفر</span>
+          </button>
+          <div class="server-loader hidden" data-loader="penalty">
+            <div class="loader-row">
+              <span class="spinner-ring"></span>
+              <span class="loader-text" data-i18n="connectingServerText">جاري الاتصال بسيرفر اللعبة...</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-loader-fill="penalty"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-penalty" class="btn-primary" data-i18n="penaltyBtn" disabled>
+          توقع الشوطة
+        </button>
+      </div>
+
+      <!-- =====================================================
+           4. APPLE OF FORTUNE
+           ===================================================== -->
+      <div id="game-apple" class="game-panel hidden">
+        <div class="panel-header">
+          <div class="game-title-wrap">
+            <img src="apple.png" alt="Apple of Fortune" class="header-game-icon" />
+            <h2 class="panel-title">Apple of Fortune</h2>
+          </div>
+          <span class="accuracy-pill" id="apple-row-badge">الخطوة 1/10 • x1.23</span>
+        </div>
+
+        <div class="apple-board-frame">
+          <div id="apple-grid" class="apple-grid"></div>
+        </div>
+
+        <!-- الاتصال بسيرفر اللعبة Apple of Fortune -->
+        <div class="server-connect-box" data-server-box="apple">
+          <button type="button" class="btn-server-connect" data-connect-btn="apple">
+            <span class="srv-icon">🔌</span>
+            <span class="srv-text" data-i18n="connectServerBtn">الاتصال بالسيرفر</span>
+          </button>
+          <div class="server-loader hidden" data-loader="apple">
+            <div class="loader-row">
+              <span class="spinner-ring"></span>
+              <span class="loader-text" data-i18n="connectingServerText">جاري الاتصال بسيرفر اللعبة...</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-loader-fill="apple"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-actions">
+          <button id="btn-apple" class="btn-primary btn-apple-predict" disabled>
+            توقع الخطوة (x1.23)
+          </button>
+          <button id="btn-apple-reset" class="btn-reset-apple" title="Reset" data-i18n="appleResetBtn" disabled>
+            🔄 جولة جديدة
+          </button>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           5. CHICKEN ROAD
+           ===================================================== -->
+      <div id="game-chicken" class="game-panel hidden">
+        <div class="panel-header chicken-header-wrap">
+          <div class="game-title-wrap">
+            <img src="chicken.png" alt="Chicken Road" class="header-game-icon" />
+            <h2 class="panel-title">Chicken Road</h2>
+          </div>
+          <div class="difficulty-selector" role="group" aria-label="Difficulty">
+            <button class="diff-btn active" data-diff="easy">Easy</button>
+            <button class="diff-btn" data-diff="medium">Med</button>
+            <button class="diff-btn" data-diff="hard">Hard</button>
+            <button class="diff-btn diff-hardcore" data-diff="hardcore">Hardcore</button>
+          </div>
+        </div>
+
+        <!-- رقم الخطوة الحالية فقط -->
+        <div class="chicken-step-only">
+          <span data-i18n="chStepLabel">الخطوة</span> : <strong id="ch-step-val" dir="ltr">0 / 24</strong>
+        </div>
+
+        <div class="chicken-arena">
+          <div class="chicken-track-viewport" id="chicken-viewport">
+            <div class="chicken-lanes" id="chicken-lanes"></div>
+          </div>
+          <div class="chicken-readout" id="chicken-status">
+            مستوى EASY • جاهز للخطوة 1 (الربح: 1.02x)
+          </div>
+        </div>
+
+        <!-- الاتصال بسيرفر اللعبة Chicken Road -->
+        <div class="server-connect-box" data-server-box="chicken">
+          <button type="button" class="btn-server-connect" data-connect-btn="chicken">
+            <span class="srv-icon">🔌</span>
+            <span class="srv-text" data-i18n="connectServerBtn">الاتصال بالسيرفر</span>
+          </button>
+          <div class="server-loader hidden" data-loader="chicken">
+            <div class="loader-row">
+              <span class="spinner-ring"></span>
+              <span class="loader-text" data-i18n="connectingServerText">جاري الاتصال بسيرفر اللعبة...</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-loader-fill="chicken"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-actions">
+          <button id="btn-chicken" class="btn-primary btn-chicken-go" disabled>
+            توقع الخطوة 1 (1.02x)
+          </button>
+          <button id="btn-chicken-reset" class="btn-reset-apple" data-i18n="appleResetBtn" disabled>
+            🔄 جولة جديدة
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
